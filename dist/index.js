@@ -175778,7 +175778,8 @@ var UpdateFlakeLockAction = class extends DetSysAction {
       );
       const execOptions = {
         cwd: this.pathToFlakeDir === null ? void 0 : this.pathToFlakeDir,
-        ignoreReturnCode: true
+        ignoreReturnCode: true,
+        env: await this.getChildEnvironment()
       };
       const exitCode = await exec_exec("nix", nixCommandArgs, execOptions);
       span.setAttribute(ATTR_EXIT_CODE, exitCode);
