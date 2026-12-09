@@ -62,6 +62,7 @@ class UpdateFlakeLockAction extends DetSysAction {
       const execOptions: actionsExec.ExecOptions = {
         cwd: this.pathToFlakeDir === null ? undefined : this.pathToFlakeDir,
         ignoreReturnCode: true,
+        env: await this.getChildEnvironment(),
       };
 
       const exitCode = await actionsExec.exec("nix", nixCommandArgs, execOptions);
