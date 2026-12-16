@@ -68,7 +68,8 @@ jobs:
 
 ## Example adding options to nix command
 
-It's also possible to use specific options to the `nix` command in a space-separated list:
+Pass a space-separated list of options in `nix-options`.
+The action places them after `nix flake update` or `nix flake lock` so you can use both global options and flake options such as `--override-input`.
 
 ```yaml
 name: update-flake-lock

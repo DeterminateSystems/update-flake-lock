@@ -16,9 +16,12 @@ export function makeNixCommandArgs(
 
   const updateLockMechanism = flakeInputFlags.length === 0 ? "update" : "lock";
 
-  return nixOptions
-    .concat(["flake", updateLockMechanism])
-    .concat(flakeInputFlags)
-    .concat(["--commit-lock-file"])
-    .concat(lockfileSummaryFlags);
+  return [
+    "flake",
+    updateLockMechanism,
+    ...nixOptions,
+    ...flakeInputFlags,
+    "--commit-lock-file",
+    ...lockfileSummaryFlags,
+  ];
 }

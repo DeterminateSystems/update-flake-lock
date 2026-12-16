@@ -15,15 +15,18 @@ test("Nix command arguments", () => {
   const testCases: TestCase[] = [
     {
       inputs: {
-        nixOptions: ["--log-format", "raw"],
+        nixOptions: ["--log-format", "raw", "--override-input", "app", "path:./release"],
         flakeInputs: [],
         commitMessage: "just testing",
       },
       expected: [
-        "--log-format",
-        "raw",
         "flake",
         "update",
+        "--log-format",
+        "raw",
+        "--override-input",
+        "app",
+        "path:./release",
         "--commit-lock-file",
         "--option",
         "commit-lockfile-summary",
@@ -32,13 +35,16 @@ test("Nix command arguments", () => {
     },
     {
       inputs: {
-        nixOptions: [],
+        nixOptions: ["--override-input", "nixpkgs", "github:NixOS/nixpkgs/nixos-unstable"],
         flakeInputs: ["nixpkgs", "rust-overlay"],
         commitMessage: "just testing",
       },
       expected: [
         "flake",
         "lock",
+        "--override-input",
+        "nixpkgs",
+        "github:NixOS/nixpkgs/nixos-unstable",
         "--update-input",
         "nixpkgs",
         "--update-input",
@@ -51,12 +57,11 @@ test("Nix command arguments", () => {
     },
     {
       inputs: {
-        nixOptions: ["--debug"],
+        nixOptions: [],
         flakeInputs: [],
         commitMessage: "just testing",
       },
       expected: [
-        "--debug",
         "flake",
         "update",
         "--commit-lock-file",
