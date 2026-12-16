@@ -68,8 +68,9 @@ jobs:
 
 ## Example adding options to nix command
 
-Pass a space-separated list of options in `nix-options`.
-The action places them after `nix flake update` or `nix flake lock` so you can use both global options and flake options such as `--override-input`.
+Use `nix-options` for global options such as `--plugin-files` that Nix reads before the subcommand.
+Use `flake-options` for options such as `--override-input` that follow `nix flake update` or `nix flake lock`.
+Both inputs take a space-separated list of arguments.
 
 ```yaml
 name: update-flake-lock
@@ -90,6 +91,7 @@ jobs:
         uses: DeterminateSystems/update-flake-lock@main
         with:
           nix-options: --debug --log-format raw
+          flake-options: --override-input nixpkgs github:NixOS/nixpkgs/nixos-unstable
 ```
 
 ## Example that prints the number of the created PR

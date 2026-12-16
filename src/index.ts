@@ -14,6 +14,7 @@ const ATTR_EXIT_CODE = "detsys.exit_code";
 class UpdateFlakeLockAction extends DetSysAction {
   private commitMessage: string;
   private nixOptions: string[];
+  private flakeOptions: string[];
   private flakeInputs: string[];
   private pathToFlakeDir: string | null;
 
@@ -27,6 +28,7 @@ class UpdateFlakeLockAction extends DetSysAction {
     this.commitMessage = inputs.getString("commit-msg");
     this.flakeInputs = inputs.getArrayOfStrings("inputs", "space");
     this.nixOptions = inputs.getArrayOfStrings("nix-options", "space");
+    this.flakeOptions = inputs.getArrayOfStrings("flake-options", "space");
     this.pathToFlakeDir = inputs.getStringOrNull("path-to-flake-dir");
   }
 
@@ -43,11 +45,13 @@ class UpdateFlakeLockAction extends DetSysAction {
         this.nixOptions,
         this.flakeInputs,
         this.commitMessage,
+        this.flakeOptions,
       );
 
       log.debug(
         JSON.stringify({
           options: this.nixOptions,
+          flakeOptions: this.flakeOptions,
           inputs: this.flakeInputs,
           message: this.commitMessage,
           args: nixCommandArgs,
