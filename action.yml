@@ -93,7 +93,11 @@ inputs:
     required: false
     default: ""
   nix-options:
-    description: "A space-separated list of options to pass to the nix command"
+    description: "A space-separated list of global options to pass before the flake subcommand"
+    required: false
+    default: ""
+  flake-options:
+    description: "A space-separated list of options to pass after nix flake update or nix flake lock"
     required: false
     default: ""
   _internal-strict-mode:
@@ -155,6 +159,7 @@ runs:
         INPUT_BASE: ${{ inputs.base }}
         INPUT_BRANCH: ${{ inputs.branch }}
         INPUT_COMMIT-MSG: ${{ inputs.commit-msg }}
+        INPUT_FLAKE-OPTIONS: ${{ inputs.flake-options }}
         INPUT_GIT-AUTHOR-EMAIL: ${{ inputs.git-author-email }}
         INPUT_GIT-AUTHOR-NAME: ${{ inputs.git-author-name }}
         INPUT_GIT-COMMITTER-EMAIL: ${{ inputs.git-committer-email }}

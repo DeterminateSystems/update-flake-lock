@@ -3,6 +3,7 @@ export function makeNixCommandArgs(
   nixOptions: string[],
   flakeInputs: string[],
   commitMessage: string,
+  flakeOptions: string[],
 ): string[] {
   const flakeInputFlags = flakeInputs.flatMap((input) => ["--update-input", input]);
 
@@ -16,9 +17,13 @@ export function makeNixCommandArgs(
 
   const updateLockMechanism = flakeInputFlags.length === 0 ? "update" : "lock";
 
-  return nixOptions
-    .concat(["flake", updateLockMechanism])
-    .concat(flakeInputFlags)
-    .concat(["--commit-lock-file"])
-    .concat(lockfileSummaryFlags);
+  return [
+    ...nixOptions,
+    "flake",
+    updateLockMechanism,
+    ...flakeOptions,
+    ...flakeInputFlags,
+    "--commit-lock-file",
+    ...lockfileSummaryFlags,
+  ];
 }
