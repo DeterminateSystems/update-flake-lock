@@ -1,9 +1,9 @@
-export const id = 421;
-export const ids = [421];
-export const modules = {
+export const __webpack_esm_id__ = 421;
+export const __webpack_esm_ids__ = [421];
+export const __webpack_esm_modules__ = {
 
-/***/ 10421:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 10421
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -30,6 +30,6 @@ async function getMachineId() {
 exports.getMachineId = getMachineId;
 //# sourceMappingURL=getMachineId-linux.js.map
 
-/***/ })
+/***/ }
 
 };

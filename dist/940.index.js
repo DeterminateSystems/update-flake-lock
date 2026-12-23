@@ -1,9 +1,9 @@
-export const id = 940;
-export const ids = [940];
-export const modules = {
+export const __webpack_esm_id__ = 940;
+export const __webpack_esm_ids__ = [940];
+export const __webpack_esm_modules__ = {
 
-/***/ 77940:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 77940
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 /*
@@ -20,6 +20,6 @@ async function getMachineId() {
 exports.getMachineId = getMachineId;
 //# sourceMappingURL=getMachineId-unsupported.js.map
 
-/***/ })
+/***/ }
 
 };

@@ -1,9 +1,9 @@
-export const id = 34;
-export const ids = [34];
-export const modules = {
+export const __webpack_esm_id__ = 34;
+export const __webpack_esm_ids__ = [34];
+export const __webpack_esm_modules__ = {
 
-/***/ 65219:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 65219
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 /*
@@ -17,10 +17,10 @@ const util = __webpack_require__(39023);
 exports.execAsync = util.promisify(child_process.exec);
 //# sourceMappingURL=execAsync.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 18034:
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+/***/ 18034
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 /*
@@ -52,6 +52,6 @@ async function getMachineId() {
 exports.getMachineId = getMachineId;
 //# sourceMappingURL=getMachineId-bsd.js.map
 
-/***/ })
+/***/ }
 
 };
