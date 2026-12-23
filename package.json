@@ -27,16 +27,16 @@
     "all": "npm run format && npm run lint && npm run build && npm run package"
   },
   "dependencies": {
-    "@actions/core": "^3.0.0",
+    "@actions/core": "^3.0.1",
     "@actions/exec": "^3.0.0",
-    "@determinate-systems/detsys-ts": "^2.0.0"
+    "@determinate-systems/detsys-ts": "^2.1.6"
   },
   "devDependencies": {
     "@determinate-systems/oxlint-config": "^1.0.0",
-    "@vercel/ncc": "^0.38.4",
-    "oxlint-tsgolint": "^7.0.2004",
-    "tsup": "^8.5.1",
-    "typescript": "^5.9.3",
-    "vitest": "^5.0.5"
+    "@vercel/ncc": "^0.45.1",
+    "oxlint-tsgolint": "^7.1.2000",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }
