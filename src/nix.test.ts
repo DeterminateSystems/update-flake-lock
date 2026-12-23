@@ -5,6 +5,7 @@ import { makeNixCommandArgs } from "./nix.js";
 interface TestCase {
   inputs: {
     nixOptions: string[];
+    flakeOptions: string[];
     flakeInputs: string[];
     commitMessage: string;
   };
@@ -15,15 +16,19 @@ test("Nix command arguments", () => {
   const testCases: TestCase[] = [
     {
       inputs: {
-        nixOptions: ["--log-format", "raw"],
+        nixOptions: ["--plugin-files", "/tmp/plugins"],
+        flakeOptions: ["--override-input", "app", "path:./release"],
         flakeInputs: [],
         commitMessage: "just testing",
       },
       expected: [
-        "--log-format",
-        "raw",
+        "--plugin-files",
+        "/tmp/plugins",
         "flake",
         "update",
+        "--override-input",
+        "app",
+        "path:./release",
         "--commit-lock-file",
         "--option",
         "commit-lockfile-summary",
@@ -32,13 +37,20 @@ test("Nix command arguments", () => {
     },
     {
       inputs: {
-        nixOptions: [],
+        nixOptions: ["--option", "plugin-files", "/tmp/plugins"],
+        flakeOptions: ["--override-input", "nixpkgs", "github:NixOS/nixpkgs/nixos-unstable"],
         flakeInputs: ["nixpkgs", "rust-overlay"],
         commitMessage: "just testing",
       },
       expected: [
+        "--option",
+        "plugin-files",
+        "/tmp/plugins",
         "flake",
         "lock",
+        "--override-input",
+        "nixpkgs",
+        "github:NixOS/nixpkgs/nixos-unstable",
         "--update-input",
         "nixpkgs",
         "--update-input",
@@ -52,6 +64,7 @@ test("Nix command arguments", () => {
     {
       inputs: {
         nixOptions: ["--debug"],
+        flakeOptions: [],
         flakeInputs: [],
         commitMessage: "just testing",
       },
@@ -68,7 +81,12 @@ test("Nix command arguments", () => {
   ];
 
   testCases.forEach(({ inputs, expected }) => {
-    const args = makeNixCommandArgs(inputs.nixOptions, inputs.flakeInputs, inputs.commitMessage);
+    const args = makeNixCommandArgs(
+      inputs.nixOptions,
+      inputs.flakeInputs,
+      inputs.commitMessage,
+      inputs.flakeOptions,
+    );
     expect(args).toStrictEqual(expected);
   });
 });

@@ -176188,11 +176188,19 @@ function makeOptionsConfident(actionOptions) {
 
 
 // src/nix.ts
-function makeNixCommandArgs(nixOptions, flakeInputs, commitMessage) {
+function makeNixCommandArgs(nixOptions, flakeInputs, commitMessage, flakeOptions) {
   const flakeInputFlags = flakeInputs.flatMap((input) => ["--update-input", input]);
   const lockfileSummaryFlags = ["--option", "commit-lockfile-summary", commitMessage];
   const updateLockMechanism = flakeInputFlags.length === 0 ? "update" : "lock";
-  return nixOptions.concat(["flake", updateLockMechanism]).concat(flakeInputFlags).concat(["--commit-lock-file"]).concat(lockfileSummaryFlags);
+  return [
+    ...nixOptions,
+    "flake",
+    updateLockMechanism,
+    ...flakeOptions,
+    ...flakeInputFlags,
+    "--commit-lock-file",
+    ...lockfileSummaryFlags
+  ];
 }
 
 // src/index.ts
@@ -176207,6 +176215,7 @@ var UpdateFlakeLockAction = class extends DetSysAction {
     this.commitMessage = inputs_exports.getString("commit-msg");
     this.flakeInputs = inputs_exports.getArrayOfStrings("inputs", "space");
     this.nixOptions = inputs_exports.getArrayOfStrings("nix-options", "space");
+    this.flakeOptions = inputs_exports.getArrayOfStrings("flake-options", "space");
     this.pathToFlakeDir = inputs_exports.getStringOrNull("path-to-flake-dir");
   }
   async main() {
@@ -176220,11 +176229,13 @@ var UpdateFlakeLockAction = class extends DetSysAction {
       const nixCommandArgs = makeNixCommandArgs(
         this.nixOptions,
         this.flakeInputs,
-        this.commitMessage
+        this.commitMessage,
+        this.flakeOptions
       );
       log_exports.debug(
         JSON.stringify({
           options: this.nixOptions,
+          flakeOptions: this.flakeOptions,
           inputs: this.flakeInputs,
           message: this.commitMessage,
           args: nixCommandArgs

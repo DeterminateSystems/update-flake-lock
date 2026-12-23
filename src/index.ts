@@ -14,6 +14,7 @@ const ATTR_EXIT_CODE = "detsys.exit_code";
 class UpdateFlakeLockAction extends DetSysAction {
   private commitMessage: string;
   private nixOptions: string[];
+  private flakeOptions: string[];
   private flakeInputs: string[];
   private pathToFlakeDir: string | null;
 
@@ -27,6 +28,7 @@ class UpdateFlakeLockAction extends DetSysAction {
     this.commitMessage = inputs.getString("commit-msg");
     this.flakeInputs = inputs.getArrayOfStrings("inputs", "space");
     this.nixOptions = inputs.getArrayOfStrings("nix-options", "space");
+    this.flakeOptions = inputs.getArrayOfStrings("flake-options", "space");
     this.pathToFlakeDir = inputs.getStringOrNull("path-to-flake-dir");
   }
 
@@ -39,20 +41,17 @@ class UpdateFlakeLockAction extends DetSysAction {
 
   async update(): Promise<void> {
     return withSpan("update_flake_lock", async (span) => {
-      // Nix command of this form:
-      // nix ${maybe nix options} flake ${"update" or "lock"} ${maybe --update-input flags} --commit-lock-file --commit-lockfile-summary ${commit message}
-      // Example commands:
-      // nix --extra-substituters https://example.com flake lock --update-input nixpkgs --commit-lock-file --commit-lockfile-summary "updated flake.lock"
-      // nix flake update --commit-lock-file --commit-lockfile-summary "updated flake.lock"
       const nixCommandArgs: string[] = makeNixCommandArgs(
         this.nixOptions,
         this.flakeInputs,
         this.commitMessage,
+        this.flakeOptions,
       );
 
       log.debug(
         JSON.stringify({
           options: this.nixOptions,
+          flakeOptions: this.flakeOptions,
           inputs: this.flakeInputs,
           message: this.commitMessage,
           args: nixCommandArgs,
